@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoona Zahur | AI Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #0ea5e9;
+            --dark: #0f172a;
+            --dark-secondary: #1e293b;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Epilogue', -apple-system, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(30, 64, 175, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 1s backwards;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(14, 165, 233, 0.15);
+        }
+
+        .skill-category h3 {
+            color: var(--accent);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+            transition: color 0.3s ease;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li:hover {
+            color: var(--text);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            padding: 0.375rem 0.75rem;
+            background: rgba(148, 163, 184, 0.1);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .project-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .project-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Education Section */
+        .education-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-left-width: 6px;
+            transform: translateX(4px);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+        }
+
+        .timeline-item h4 {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .gpa {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            color: var(--success);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(14, 165, 233, 0.15);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .contact-links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">MZ</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">🚀 Available for Opportunities</span>
+                <h1>Memoona Zahur</h1>
+                <p class="hero-subtitle">AI Engineer specializing in Agentic AI, LangChain, and RAG Pipelines. Building intelligent systems that solve real-world problems with Python and modern AI frameworks.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Get in Touch →</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">About Me</span>
+                <h2>Building the Future with AI</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>Fresh BSCS graduate from Lahore College with a passion for Artificial Intelligence and automation. I specialize in building intelligent multi-agent systems, RAG pipelines, and custom AI solutions using cutting-edge frameworks.</p>
+                    <p>Currently pursuing the Certified Agentic & Robotic AI Engineer Program at PIAIC (UMT Lahore), I'm deepening my expertise in next-generation AI deployment, agent orchestration, and cloud-native AI systems.</p>
+                    <p>My approach combines strong technical skills with creative problem-solving to transform complex AI concepts into practical, production-ready applications.</p>
+                </div>
+                <div class="stats fade-in">
+                    <div class="stat-item">
+                        <div class="stat-number">3.67</div>
+                        <div class="stat-label">CGPA</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">40+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Certifications</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2025</div>
+                        <div class="stat-label">Graduate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Expertise</span>
+                <h2>Technical Skills</h2>
+                <p class="section-desc">Specialized knowledge in AI engineering, agent orchestration, and modern development frameworks</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3><span class="skill-icon">🤖</span> Generative & Agentic AI</h3>
+                    <ul class="skill-list">
+                        <li>LangChain & OpenAI Agents SDK</li>
+                        <li>CrewAI & Multi-Agent Systems</li>
+                        <li>RAG (Pinecone & ChromaDB)</li>
+                        <li>Custom GPTs & Fine-Tuning</li>
+                        <li>Prompt & Context Engineering</li>
+                        <li>Conversational UIs (Chainlit)</li>
+                        <li>MCP (Basic to Advanced)</li>
+                    </ul>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><span class="skill-icon">💻</span> Programming & Development</h3>
+                    <ul class="skill-list">
+                        <li>Python (Expert)</li>
+                        <li>C++ & Assembly</li>
+                        <li>JavaScript & PHP (Basics)</li>
+                        <li>Django & Django REST Framework</li>
+                        <li>HTML, CSS & Streamlit</li>
+                        <li>WordPress</li>
+                    </ul>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><span class="skill-icon">⚙️</span> Agent Orchestration</h3>
+                    <ul class="skill-list">
+                        <li>MCP (Model Context Protocol)</li>
+                        <li>n8n Workflow Automation</li>
+                        <li>DACA Design Patterns</li>
+                        <li>DAPR Actor Models</li>
+                        <li>Kubernetes (Learning)</li>
+                    </ul>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><span class="skill-icon">🛠️</span> Tools & Collaboration</h3>
+                    <ul class="skill-list">
+                        <li>Git & GitHub</li>
+                        <li>Agile Methodologies</li>
+                        <li>Technical Documentation</li>
+                        <li>API Development</li>
+                        <li>Cloud Deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Portfolio</span>
+                <h2>Featured Projects</h2>
+                <p class="section-desc">Showcasing innovative AI solutions and intelligent systems</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <div>
+                            <h3>PyMentorBot</h3>
+                            <span class="project-tag">FYP</span>
+                        </div>
+                    </div>
+                    <p>AI-powered Python learning assistant with interactive lessons, adaptive quizzes, and real-time debugging. Uses RAG for context-aware tutorials and Gemini AI for assessment.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">RAG</span>
+                        <span class="tech-badge">Gemini AI</span>
+                        <span class="tech-badge">Agentic System</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>Shopping Cart Agent</h3>
+                    <p>Interactive e-commerce system with Manager-Worker orchestration. Multi-agent collaboration for product browsing, cart management, and checkout processing.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">OpenAI SDK</span>
+                        <span class="tech-badge">Multi-Agent</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>Recipe Finder Agent</h3>
+                    <p>Multi-agent recipe recommender with Chainlit UI and Gemini integration. Provides personalized recipe suggestions based on ingredients and dietary preferences.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Chainlit</span>
+                        <span class="tech-badge">Gemini</span>
+                        <span class="tech-badge">Multi-Agent</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>Voice Agent</h3>
+                    <p>Real-time multilingual conversational voice assistant with custom tools. Supports natural language interaction with context awareness and tool execution.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Voice AI</span>
+                        <span class="tech-badge">NLP</span>
+                        <span class="tech-badge">Custom Tools</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>RAG Pipelines</h3>
+                    <p>Semantic search and knowledge retrieval systems using Pinecone and ChromaDB. Advanced document processing with vector embeddings for intelligent information retrieval.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Pinecone</span>
+                        <span class="tech-badge">ChromaDB</span>
+                        <span class="tech-badge">RAG</span>
+                        <span class="tech-badge">Embeddings</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>n8n Automation Suite</h3>
+                    <p>Collection of workflow automation projects including persistent chatbots, NASA data fetchers, and Slack integration agents with memory-based context retention.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">n8n</span>
+                        <span class="tech-badge">Automation</span>
+                        <span class="tech-badge">APIs</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>Recipe Project</h3>
+                    <p>Full-stack recipe management platform built with Django. Features user authentication, recipe CRUD operations, and search functionality.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Django</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">PostgreSQL</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card fade-in">
+                    <h3>MCP Browser & GitHub Agents</h3>
+                    <p>Autonomous browsing and DevOps automation agents using Model Context Protocol. Intelligent task delegation with browser automation and GitHub workflow integration.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">MCP</span>
+                        <span class="tech-badge">Automation</span>
+                        <span class="tech-badge">DevOps</span>
+                    </div>
+                    <a href="https://github.com/memoona-zahur" class="project-link">View on GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Academic Background</span>
+                <h2>Education & Training</h2>
+            </div>
+            <div class="education-timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-header">
+                        <div>
+                            <h3>BS Computer Science</h3>
+                            <h4>Lahore College</h4>
+                        </div>
+                        <span class="timeline-date">2021 – 2025</span>
+                    </div>
+                    <p>Comprehensive computer science education with focus on algorithms, data structures, software engineering, and artificial intelligence. Final Year Project: PyMentorBot – AI-powered Python learning assistant.</p>
+                    <span class="gpa">CGPA: 3.67/4.0</span>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-header">
+                        <div>
+                            <h3>Certified Agentic & Robotic AI Engineer</h3>
+                            <h4>PIAIC, UMT Lahore</h4>
+                        </div>
+                        <span class="timeline-date">Ongoing</span>
+                    </div>
+                    <p>Advanced training in Generative AI, Agentic AI, and deployment strategies. Focus on LangChain, CrewAI, OpenAI Agents SDK, MCP, and cloud-native AI systems with A2A Protocol and effective agent design.</p>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-header">
+                        <div>
+                            <h3>F.Sc. Pre-Engineering</h3>
+                            <h4>Punjab College</h4>
+                        </div>
+                        <span class="timeline-date">2021</span>
+                    </div>
+                    <p>Strong foundation in mathematics, physics, and chemistry with excellent academic performance.</p>
+                    <span class="gpa">Score: 95%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Get in Touch</span>
+                <h2>Let's Connect</h2>
+                <p class="section-desc">Open to internship opportunities, collaboration, and exciting AI projects</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-links">
+                    <a href="mailto:memoonazahur137@gmail.com" class="contact-item fade-in">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">memoonazahur137@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="https://github.com/memoona-zahur" target="_blank" class="contact-item fade-in">
+                        <div class="contact-icon">💻</div>
+                        <div class="contact-info">
+                            <div class="contact-label">GitHub</div>
+                            <div class="contact-value">@memoona-zahur</div>
+                        </div>
+                    </a>
+                    <a href="https://linkedin.com/in/memoona-zahur" target="_blank" class="contact-item fade-in">
+                        <div class="contact-icon">🔗</div>
+                        <div class="contact-info">
+                            <div class="contact-label">LinkedIn</div>
+                            <div class="contact-value">in/memoona-zahur</div>
+                        </div>
+                    </a>
+                    <a href="tel:+923211003226" class="contact-item fade-in">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">0321-1003226</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Memoona Zahur. Built with passion for AI and innovation.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
